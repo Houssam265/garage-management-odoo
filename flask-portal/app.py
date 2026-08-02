@@ -1,14 +1,17 @@
 from flask import Flask, render_template, request
 import xmlrpc.client
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
 # Connexion à Odoo
-ODOO_URL = 'http://localhost:8069'
-ODOO_DB = 'garage_dev'
-ODOO_USER = 'houssamhariss25@gmail.com'
-ODOO_PASSWORD = 'houssamisback2004'
-
+ODOO_URL = os.getenv('ODOO_URL')
+ODOO_DB = os.getenv('ODOO_DB')
+ODOO_USER = os.getenv('ODOO_USER')
+ODOO_PASSWORD = os.getenv('ODOO_PASSWORD')
 
 def get_odoo_connection():
     common = xmlrpc.client.ServerProxy(f'{ODOO_URL}/xmlrpc/2/common')
