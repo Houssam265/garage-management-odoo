@@ -80,8 +80,6 @@ This project was built as a self-directed learning exercise to master:
 
 ## 📸 Screenshots
 
-*(add your screenshots here — Kanban board, repair form, PDF report, Flask portal)*
-
 | Kanban board | Repair form |
 |---|---|
 | ![kanban](docs/screenshots/kanban.png) | ![form](docs/screenshots/form.png) |
@@ -89,6 +87,17 @@ This project was built as a self-directed learning exercise to master:
 | PDF report | Customer portal |
 |---|---|
 | ![pdf](docs/screenshots/pdf.png) | ![portal](docs/screenshots/portal.png) |
+
+---
+### Bonus
+
+| Vehicle list | Automated email trigger |
+|---|---|
+| ![vehicules](docs/screenshots/vehicules.png) | ![email](docs/screenshots/email_automation.png) |
+
+**Module correctly installed in Odoo:**
+
+![module installed](docs/screenshots/module_installed.png)
 
 ---
 
@@ -175,7 +184,7 @@ garage-management/
 
 **Houssam Hariss**
 Computer Engineering student (Génie Informatique) — final year in 2026/2027
-[LinkedIn](#) · [GitHub](https://github.com/Houssam265)
+[LinkedIn](https://www.linkedin.com/in/harisshoussam/) · [GitHub](https://github.com/Houssam265)
 
 ---
 
