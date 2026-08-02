@@ -1,0 +1,24 @@
+<odoo>
+
+    <record id="email_template_reparation_terminee" model="mail.template">
+        <field name="name">Garage: Réparation terminée</field>
+        <field name="model_id" ref="model_garage_reparation"/>
+        <field name="subject">Votre véhicule {{ object.vehicule_id.immatriculation }} est prêt</field>
+        <field name="email_to">{{ object.vehicule_id.proprietaire_id.email }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px;">
+                <p>Bonjour <t t-out="object.vehicule_id.proprietaire_id.name or ''"/>,</p>
+                <p>
+                    Nous vous informons que la réparation de votre véhicule
+                    <strong><t t-out="object.vehicule_id.marque or ''"/> <t t-out="object.vehicule_id.modele or ''"/></strong>
+                    (immatriculation <strong><t t-out="object.vehicule_id.immatriculation or ''"/></strong>)
+                    est terminée.
+                </p>
+                <p>Vous pouvez venir récupérer votre véhicule à votre convenance.</p>
+                <p>Cordialement,<br/>L'équipe du garage</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

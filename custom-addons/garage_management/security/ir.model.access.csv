@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_garage_vehicule_gestionnaire,garage.vehicule.gestionnaire,model_garage_vehicule,group_garage_gestionnaire,1,1,1,1
+access_garage_vehicule_mecanicien,garage.vehicule.mecanicien,model_garage_vehicule,group_garage_mecanicien,1,0,0,0
+access_garage_reparation_gestionnaire,garage.reparation.gestionnaire,model_garage_reparation,group_garage_gestionnaire,1,1,1,1
+access_garage_reparation_mecanicien,garage.reparation.mecanicien,model_garage_reparation,group_garage_mecanicien,1,1,0,0

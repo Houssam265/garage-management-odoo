@@ -1,0 +1,57 @@
+<odoo>
+
+    <record id="view_garage_vehicule_list" model="ir.ui.view">
+        <field name="name">garage.vehicule.list</field>
+        <field name="model">garage.vehicule</field>
+        <field name="arch" type="xml">
+            <list string="Véhicules">
+                <field name="immatriculation"/>
+                <field name="marque"/>
+                <field name="modele"/>
+                <field name="proprietaire_id"/>
+                <field name="kilometrage"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_garage_vehicule_form" model="ir.ui.view">
+        <field name="name">garage.vehicule.form</field>
+        <field name="model">garage.vehicule</field>
+        <field name="arch" type="xml">
+            <form string="Véhicule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="marque"/>
+                            <field name="modele"/>
+                            <field name="immatriculation"/>
+                        </group>
+                        <group>
+                            <field name="proprietaire_id"/>
+                            <field name="kilometrage"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Historique des réparations">
+                            <field name="reparation_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="statut"/>
+                                    <field name="date_entree"/>
+                                    <field name="date_sortie"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_garage_vehicule" model="ir.actions.act_window">
+        <field name="name">Véhicules</field>
+        <field name="res_model">garage.vehicule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,101 @@
+<odoo>
+
+    <record id="action_report_garage_reparation" model="ir.actions.report">
+        <field name="name">Bon de sortie véhicule</field>
+        <field name="model">garage.reparation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">garage_management.report_garage_reparation_document</field>
+        <field name="report_file">garage_management.report_garage_reparation_document</field>
+        <field name="binding_model_id" ref="model_garage_reparation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_garage_reparation_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Bon de sortie véhicule</h2>
+
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Véhicule</strong>
+                                <p>
+                                    <span t-field="doc.vehicule_id.marque"/>
+                                    <span t-field="doc.vehicule_id.modele"/><br/>
+                                    Immatriculation : <span t-field="doc.vehicule_id.immatriculation"/><br/>
+                                    Kilométrage : <span t-field="doc.vehicule_id.kilometrage"/> km
+                                </p>
+                            </div>
+                            <div class="col-6">
+                                <strong>Client</strong>
+                                <p>
+                                    <span t-field="doc.vehicule_id.proprietaire_id.name"/><br/>
+                                    <span t-field="doc.vehicule_id.proprietaire_id.phone"/><br/>
+                                    <span t-field="doc.vehicule_id.proprietaire_id.email"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row mb32">
+                            <div class="col-6">
+                                <strong>Référence réparation :</strong> <span t-field="doc.name"/><br/>
+                                <strong>Mécanicien :</strong> <span t-field="doc.mecanicien_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Date d'entrée :</strong> <span t-field="doc.date_entree"/><br/>
+                                <strong>Date de sortie :</strong> <span t-field="doc.date_sortie"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Pièce</th>
+                                    <th class="text-end">Prix unitaire</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.piece_ids" t-as="piece">
+                                    <td><span t-field="piece.name"/></td>
+                                    <td class="text-end"><span t-field="piece.list_price" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row justify-content-end">
+                            <div class="col-4">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>Total pièces</td>
+                                        <td class="text-end"><span t-field="doc.montant_pieces"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Main d'œuvre</td>
+                                        <td class="text-end"><span t-field="doc.cout_main_oeuvre"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-end"><strong><span t-field="doc.montant_total"/></strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="mt64 row">
+                            <div class="col-6">
+                                Signature du client :
+                                <div style="margin-top: 60px; border-top: 1px solid black; width: 200px;"/>
+                            </div>
+                            <div class="col-6">
+                                Signature du mécanicien :
+                                <div style="margin-top: 60px; border-top: 1px solid black; width: 200px;"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

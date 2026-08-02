@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Suivi de réparation - Garage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #714B67;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .erreur {
+            color: red;
+        }
+        .statut {
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <h1>Suivi de votre réparation</h1>
+
+    <form method="POST">
+        <input type="text" name="immatriculation" placeholder="Ex: 24567-A-12" required>
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {% if erreur %}
+        <p class="erreur">{{ erreur }}</p>
+    {% endif %}
+
+    {% if reparation %}
+        <div class="result">
+            <p><strong>Référence :</strong> {{ reparation.name }}</p>
+            <p><strong>Statut :</strong> <span class="statut">{{ reparation.statut }}</span></p>
+            <p><strong>Date d'entrée :</strong> {{ reparation.date_entree }}</p>
+            {% if reparation.date_sortie %}
+                <p><strong>Date de sortie :</strong> {{ reparation.date_sortie }}</p>
+            {% endif %}
+            {% if reparation.mecanicien_id %}
+                <p><strong>Mécanicien :</strong> {{ reparation.mecanicien_id[1] }}</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

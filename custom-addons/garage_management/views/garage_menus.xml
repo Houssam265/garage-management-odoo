@@ -1,0 +1,17 @@
+<odoo>
+
+    <menuitem id="menu_garage_root" name="Garage" sequence="10"/>
+
+    <menuitem id="menu_garage_vehicule"
+              name="Véhicules"
+              parent="menu_garage_root"
+              action="action_garage_vehicule"
+              sequence="10"/>
+
+    <menuitem id="menu_garage_reparation"
+              name="Réparations"
+              parent="menu_garage_root"
+              action="action_garage_reparation"
+              sequence="20"/>
+
+</odoo>

@@ -1,0 +1,96 @@
+<odoo>
+
+    <record id="view_garage_reparation_list" model="ir.ui.view">
+        <field name="name">garage.reparation.list</field>
+        <field name="model">garage.reparation</field>
+        <field name="arch" type="xml">
+            <list string="Réparations">
+                <field name="name"/>
+                <field name="vehicule_id"/>
+                <field name="mecanicien_id"/>
+                <field name="statut"/>
+                <field name="date_entree"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_garage_reparation_kanban" model="ir.ui.view">
+        <field name="name">garage.reparation.kanban</field>
+        <field name="model">garage.reparation</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="statut" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="vehicule_id"/>
+                <field name="mecanicien_id"/>
+                <field name="statut"/>
+                <field name="date_entree"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <strong><field name="name"/></strong>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="vehicule_id"/>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="mecanicien_id" widget="many2one_avatar_user"/>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="date_entree"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_garage_reparation_form" model="ir.ui.view">
+        <field name="name">garage.reparation.form</field>
+        <field name="model">garage.reparation</field>
+        <field name="arch" type="xml">
+            <form string="Réparation">
+                <header>
+                   <field name="statut" widget="statusbar" statusbar_visible="diagnostic,en_cours,termine,facture" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="vehicule_id"/>
+                            <field name="mecanicien_id"/>
+                        </group>
+                        <group>
+                            <field name="date_entree"/>
+                            <field name="date_sortie"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pièces utilisées">
+                            <field name="piece_ids"/>
+                        </page>
+                        <page string="Facturation">
+                            <group>
+                                <field name="cout_main_oeuvre"/>
+                                <field name="montant_pieces" readonly="1"/>
+                                <field name="montant_total" readonly="1"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_garage_reparation" model="ir.actions.act_window">
+        <field name="name">Réparations</field>
+        <field name="res_model">garage.reparation</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+</odoo>

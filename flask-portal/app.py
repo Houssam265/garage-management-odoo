@@ -1,0 +1,65 @@
+from flask import Flask, render_template, request
+import xmlrpc.client
+
+app = Flask(__name__)
+
+# Connexion à Odoo
+ODOO_URL = 'http://localhost:8069'
+ODOO_DB = 'garage_dev'
+ODOO_USER = 'houssamhariss25@gmail.com'
+ODOO_PASSWORD = 'houssamisback2004'
+
+
+def get_odoo_connection():
+    common = xmlrpc.client.ServerProxy(f'{ODOO_URL}/xmlrpc/2/common')
+    uid = common.authenticate(ODOO_DB, ODOO_USER, ODOO_PASSWORD, {})
+    models = xmlrpc.client.ServerProxy(f'{ODOO_URL}/xmlrpc/2/object')
+    return uid, models
+
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    reparation_info = None
+    erreur = None
+
+    if request.method == 'POST':
+        immatriculation = request.form.get('immatriculation', '').strip()
+
+        try:
+            uid, models = get_odoo_connection()
+
+            vehicule_ids = models.execute_kw(
+                ODOO_DB, uid, ODOO_PASSWORD,
+                'garage.vehicule', 'search',
+                [[['immatriculation', '=', immatriculation]]]
+            )
+
+            if not vehicule_ids:
+                erreur = "Aucun véhicule trouvé avec cette immatriculation."
+            else:
+                reparation_ids = models.execute_kw(
+                    ODOO_DB, uid, ODOO_PASSWORD,
+                    'garage.reparation', 'search',
+                    [[['vehicule_id', '=', vehicule_ids[0]]]],
+                    {'order': 'date_entree desc', 'limit': 1}
+                )
+
+                if not reparation_ids:
+                    erreur = "Aucune réparation en cours pour ce véhicule."
+                else:
+                    reparation_data = models.execute_kw(
+                        ODOO_DB, uid, ODOO_PASSWORD,
+                        'garage.reparation', 'read',
+                        [reparation_ids],
+                        {'fields': ['name', 'statut', 'date_entree', 'date_sortie', 'mecanicien_id']}
+                    )
+                    reparation_info = reparation_data[0]
+
+        except Exception as e:
+            erreur = f"Erreur de connexion à Odoo : {e}"
+
+    return render_template('index.html', reparation=reparation_info, erreur=erreur)
+
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)
