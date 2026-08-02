@@ -57,6 +57,11 @@
                    <field name="statut" widget="statusbar" statusbar_visible="diagnostic,en_cours,termine,facture" options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_facture" type="object" class="oe_stat_button" icon="fa-usd" invisible="not facture_id">
+                            <field name="facture_id" widget="statinfo" string="Facture"/>
+                        </button>
+                    </div>
                     <group>
                         <group>
                             <field name="name"/>

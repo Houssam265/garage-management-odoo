@@ -41,6 +41,7 @@ This project was built as a self-directed learning exercise to master:
   - *Manager*: full access
 - **Automated email notification** — customer is automatically emailed when their repair status changes to "Done"
 - **QWeb PDF report** — printable vehicle handover document (parts, labor cost, total, signature blocks)
+- **Automatic invoicing** — when a repair status changes to "Invoiced", a real Odoo customer invoice (`account.move`) is generated automatically with parts and labor as line items, directly linked to the repair record
 
 ### Customer portal (Flask)
 - Standalone Flask app that queries Odoo via **XML-RPC**
@@ -98,6 +99,10 @@ This project was built as a self-directed learning exercise to master:
 **Module correctly installed in Odoo:**
 
 ![module installed](docs/screenshots/module_installed.png)
+
+**Auto-generated customer invoice from a repair:**
+
+![invoice](docs/screenshots/invoice.png)
 
 ---
 
