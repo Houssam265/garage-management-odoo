@@ -17,7 +17,8 @@ class GarageReparation(models.Model):
         ('en_cours', 'En cours'),
         ('termine', 'Terminé'),
         ('facture', 'Facturé'),
-    ], string='Statut', default='diagnostic', required=True, tracking=True)
+    ], string='Statut', default='diagnostic', required=True, tracking=True,
+    group_expand='_read_group_statut')
     date_entree = fields.Datetime(string='Date d\'entrée', default=fields.Datetime.now)
     date_sortie = fields.Datetime(string='Date de sortie')
 
@@ -51,6 +52,10 @@ class GarageReparation(models.Model):
         for rec in self:
             rec.montant_total = rec.montant_pieces + rec.cout_main_oeuvre
 
+    @api.model
+    def _read_group_statut(self, domain, order):
+        return [key for key, val in self._fields['statut'].selection]
+         
     def write(self, vals):
         result = super().write(vals)
         if vals.get('statut') == 'termine':
